@@ -21,6 +21,12 @@
 | # | Version | Image size | Result | What changed |
 |---|---------|-----------:|--------|--------------|
 | 0 | placeholder v0 (29 Nov) | 4,555 B (1024×1024 PNG, blank paper) | preflight PASS: py_compile OK, 2 runs byte-identical (sha256 `2058b1b4a96601a860e2aa0a1f5c5f0c80eb855907d9116a7025bf9f047709a5`) | Fresh `main.py` (stdlib-only copy of entry.png to $MAKEFUN_OUTPUT_DIR/entry.png, magic-byte + size validation). Placeholder image only — real front page built 30 Nov after story lock. |
+| 0b | prep commit (29 Nov ~08:10 WITA) | repo 6 files | PASS | Repo `rwnliwan/news-image-20261129` created 2026-11-29T00:04:14Z (after 00:00Z opening ✓), public, default branch `main`. Root commit `54a2b875e180a755b6c4671bf6f4fbaea8dbb99d` (verified from disk + `ls-remote` HEAD match). Remote added manually (`gh repo create` set no origin — verified `git remote -v` empty before manual add). About set + verified via `gh api`: homepage `https://make.fun/c/news-image-20261129`, topics `[ai-agents, bounties, makefun]`, description set, license MIT detected. README: 3 live make.fun badges, grep `shields.io` = 0. `.makefun/owner.json` present with wallet `FwUebjzYUBF6uybmEkUkiQf9z35bGGQuUE3GrToXFcUq`. |
+
+## Bundle dry-run (29 Nov, prep only — NOT the final bundle)
+- `bundle --dry-run --no-discover --session <this session file>`: 1 session found, 24 turns, 98 lines; instruction files collected (2 AGENTS.md + system prompt uploaded); MCP none.
+- Two items for the FINAL bundle (coordinator): (1) run record prompt missing — this session opens with a [Subagent Context] brief, so final bundle needs `--prompt-file` + `--prompt-origin`/`--prompt-via` (extract from the parent run); (2) 0 usage rows attached — subagent rows flush only at run completion; coordinator must attach usage rows for agent_ids `7003348f-0e97-4de6-8a87-5c3f2858b411` (this builder) + `fb6fb918-0474-4fde-a0e0-34bec1d113a8` (parent) via `MUSE_APP_USAGE_SELECT`.
+- Session file: `~/agents/agent-7003348f-0e97-4de6-8a87-5c3f2858b411/sessions/7003348f-0e97-4de6-8a87-5c3f2858b411.jsonl`
 
 ## Pending (30 Nov morning, after 08:00 WITA)
 1. Lock story list (12+ stories, 7+ regions) — each with primary-source URL + explicit event date 29 Nov 2026.
