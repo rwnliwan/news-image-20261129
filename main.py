@@ -20,6 +20,12 @@ JPEG_MAGIC = b"\xff\xd8\xff"
 
 MAX_BYTES = 1_048_576  # 1 MiB gate limit
 
+# sha256 of the blank placeholder shipped during prep (29 Nov). Refusing
+# it here stops an accidental submit of the placeholder front page.
+PLACEHOLDER_SHA256 = (
+    "2058b1b4a96601a860e2aa0a1f5c5f0c80eb855907d9116a7025bf9f047709a5"
+)
+
 
 def fail(message: str) -> "SystemExit":
     print(f"error: {message}", file=sys.stderr)
@@ -38,6 +44,11 @@ def main() -> int:
     if len(data) > MAX_BYTES:
         raise SystemExit(
             fail(f"entry.png is {len(data)} bytes, over the {MAX_BYTES} byte limit")
+        )
+    if hashlib.sha256(data).hexdigest() == PLACEHOLDER_SHA256:
+        raise SystemExit(
+            fail("entry.png is still the blank placeholder — replace it "
+                 "with the final front page before submitting")
         )
     if not (data.startswith(PNG_MAGIC) or data.startswith(JPEG_MAGIC)):
         raise SystemExit(fail("entry.png is neither PNG nor JPEG (bad magic bytes)"))
